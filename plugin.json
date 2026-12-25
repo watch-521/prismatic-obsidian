@@ -1,0 +1,24 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "prismatic-obsidian",
+  "displayName": "Prismatic Obsidian",
+  "version": "1.0.0",
+  "description": "Apple Liquid Glass & optical prism dispersion dark theme with deep obsidian surfaces, hairline glass rims, gemstone Prism syntax, and animated SVG wallpapers.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/watch-521/prismatic-obsidian",
+  "repository": "https://github.com/watch-521/prismatic-obsidian",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "dark",
+    "obsidian",
+    "liquid-glass",
+    "optical-prism",
+    "wcag-aa"
+  ],
+  "suggestedPrompts": [
+    "Tune the top optical prism arc opacity or breathing tempo in Prismatic Obsidian",
+    "Add a paired Daylight Crystal light preset to Prismatic Obsidian",
+    "Import the matching Prismatic Obsidian color scheme into Antigravity CLI"
+  ]
+}

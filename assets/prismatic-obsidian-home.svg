@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .orb-a, .orb-b, .orb-c, .orb-d, .arc-halo, .arc-rim, .glint {
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes prismDriftLeft {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.72; }
+        50% { transform: translate3d(26px, -22px, 0) scale(1.06); opacity: 0.92; }
+      }
+      @keyframes prismDriftLeftSub {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.56; }
+        50% { transform: translate3d(-18px, 28px, 0) scale(1.08); opacity: 0.78; }
+      }
+      @keyframes prismDriftRight {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.68; }
+        50% { transform: translate3d(-24px, -18px, 0) scale(1.07); opacity: 0.88; }
+      }
+      @keyframes prismDriftRightSub {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.54; }
+        50% { transform: translate3d(16px, 26px, 0) scale(1.05); opacity: 0.76; }
+      }
+      @keyframes arcBreathe {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scaleX(1); opacity: 0.78; }
+        50% { transform: translate3d(0px, 7px, 0) scaleX(1.025); opacity: 0.96; }
+      }
+      @keyframes rimShimmer {
+        0%, 100% { opacity: 0.34; }
+        50% { opacity: 0.58; }
+      }
+      @keyframes glintPulse {
+        0%, 100% { opacity: 0.10; transform: scale(0.88); }
+        50% { opacity: 0.44; transform: scale(1.18); }
+      }
+
+      .orb-a { transform-origin: 140px 260px; animation: prismDriftLeft 26s ease-in-out infinite; }
+      .orb-b { transform-origin: 110px 640px; animation: prismDriftLeftSub 32s ease-in-out -11s infinite; }
+      .orb-c { transform-origin: 1470px 250px; animation: prismDriftRight 29s ease-in-out -6s infinite; }
+      .orb-d { transform-origin: 1490px 650px; animation: prismDriftRightSub 35s ease-in-out -16s infinite; }
+      .arc-halo { transform-origin: 800px 40px; animation: arcBreathe 24s ease-in-out infinite; }
+      .arc-rim { animation: rimShimmer 18s ease-in-out -4s infinite; }
+      .glint-1 { transform-origin: 168px 236px; animation: glintPulse 15s ease-in-out infinite; }
+      .glint-2 { transform-origin: 234px 610px; animation: glintPulse 19s ease-in-out -7s infinite; }
+      .glint-3 { transform-origin: 1422px 218px; animation: glintPulse 17s ease-in-out -3s infinite; }
+      .glint-4 { transform-origin: 1378px 632px; animation: glintPulse 21s ease-in-out -11s infinite; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <defs>
+    <!-- Pure obsidian depth backdrop -->
+    <linearGradient id="obsidianBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1016"/>
+      <stop offset="22%" stop-color="#0B0C0F"/>
+      <stop offset="100%" stop-color="#0A0B0E"/>
+    </linearGradient>
+
+    <!-- Ultra-smooth Gaussian optical dispersion filters -->
+    <filter id="blurHeavy" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="72"/>
+    </filter>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+    <filter id="blurRim" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <!-- Top optical prism arc dispersion spectrum -->
+    <linearGradient id="topPrismSpectrum" x1="6%" y1="0%" x2="94%" y2="0%">
+      <stop offset="0%" stop-color="#4FD4E8" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#53D2E8" stop-opacity="0.34"/>
+      <stop offset="38%" stop-color="#4D8AF5" stop-opacity="0.30"/>
+      <stop offset="56%" stop-color="#C89AF2" stop-opacity="0.24"/>
+      <stop offset="76%" stop-color="#E8B878" stop-opacity="0.24"/>
+      <stop offset="92%" stop-color="#76C2F5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#76C2F5" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Crisp Liquid Glass specular hairline along top arc -->
+    <linearGradient id="liquidGlassFilament" x1="10%" y1="0%" x2="90%" y2="0%">
+      <stop offset="0%" stop-color="#9BE7F7" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#8BE0F6" stop-opacity="0.52"/>
+      <stop offset="44%" stop-color="#EBF3FF" stop-opacity="0.62"/>
+      <stop offset="62%" stop-color="#D9B2F7" stop-opacity="0.46"/>
+      <stop offset="80%" stop-color="#F2CFA0" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#F2CFA0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Left flank radial dispersion gradients (Cyan & Cobalt) -->
+    <radialGradient id="cyanDispersion" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#58D6E8" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#3E98E8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cobaltDispersion" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#548CF4" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#8E86EC" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Right flank radial dispersion gradients (Soft Rose-Orchid & Champagne Amber) -->
+    <radialGradient id="orchidDispersion" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D498EB" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#7D9EF4" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberDispersion" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EFC57E" stop-opacity="0.24"/>
+      <stop offset="46%" stop-color="#D694B8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pure central obsidian sanctuary veil keeping center hero & composer crisp -->
+    <radialGradient id="centerSanctuary" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#0B0C0F" stop-opacity="0.97"/>
+      <stop offset="58%" stop-color="#0B0C0F" stop-opacity="0.86"/>
+      <stop offset="84%" stop-color="#0B0C0F" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle optical glass edge specular highlight on outer vertical frames -->
+    <linearGradient id="leftEdgeRefract" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7BE0F5" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#7BE0F5" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#6B9EF7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6B9EF7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rightEdgeRefract" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E4B3F7" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#E4B3F7" stop-opacity="0.19"/>
+      <stop offset="70%" stop-color="#F0CA88" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#F0CA88" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Obsidian Canvas -->
+  <rect width="1600" height="900" fill="url(#obsidianBase)"/>
+
+  <!-- Layer 1: Top Optical Prism Dispersion Arc -->
+  <g class="arc-halo">
+    <path d="M -80 120 Q 800 -64 1680 120 L 1680 -60 L -80 -60 Z" fill="url(#topPrismSpectrum)" filter="url(#blurHeavy)"/>
+    <path d="M 40 132 Q 800 -26 1560 132" fill="none" stroke="url(#topPrismSpectrum)" stroke-width="46" stroke-linecap="round" filter="url(#blurSoft)"/>
+  </g>
+
+  <!-- Layer 2: Outer Left & Right Optical Dispersion Orbs -->
+  <g filter="url(#blurHeavy)">
+    <ellipse class="orb-a" cx="95" cy="245" rx="280" ry="230" fill="url(#cyanDispersion)"/>
+    <ellipse class="orb-b" cx="72" cy="635" rx="260" ry="245" fill="url(#cobaltDispersion)"/>
+    <ellipse class="orb-c" cx="1505" cy="235" rx="285" ry="225" fill="url(#orchidDispersion)"/>
+    <ellipse class="orb-d" cx="1520" cy="645" rx="265" ry="240" fill="url(#amberDispersion)"/>
+  </g>
+
+  <!-- Layer 3: Central Obsidian Reading Sanctuary (guarantees spotless deep center) -->
+  <ellipse cx="800" cy="505" rx="740" ry="430" fill="url(#centerSanctuary)"/>
+
+  <!-- Layer 4: Apple Liquid Glass Optical Meniscus Arc & Rim Refractions -->
+  <g class="arc-rim">
+    <path d="M 80 128 Q 800 -18 1520 128" fill="none" stroke="url(#liquidGlassFilament)" stroke-width="5" stroke-linecap="round" filter="url(#blurRim)" opacity="0.55"/>
+    <path d="M 110 126 Q 800 -16 1490 126" fill="none" stroke="url(#liquidGlassFilament)" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M 180 144 Q 800 8 1420 144" fill="none" stroke="url(#liquidGlassFilament)" stroke-width="0.75" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <!-- Subtle Peripheral Specular Edge Curves -->
+  <path d="M 38 160 Q 12 450 38 740" fill="none" stroke="url(#leftEdgeRefract)" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M 1562 160 Q 1588 450 1562 740" fill="none" stroke="url(#rightEdgeRefract)" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Micro Optical Specular Glints (strictly peripheral) -->
+  <g>
+    <circle class="glint glint-1" cx="168" cy="236" r="1.6" fill="#B2EEFA"/>
+    <circle class="glint glint-2" cx="234" cy="610" r="1.4" fill="#9AC4FA"/>
+    <circle class="glint glint-3" cx="1422" cy="218" r="1.6" fill="#E9C7FA"/>
+    <circle class="glint glint-4" cx="1378" cy="632" r="1.4" fill="#F5D9A6"/>
+  </g>
+</svg>

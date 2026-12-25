@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Obsidian squircle backdrop legible on both Light and Dark themes -->
+    <linearGradient id="badgeBg" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#191C24"/>
+      <stop offset="48%" stop-color="#0E1015"/>
+      <stop offset="100%" stop-color="#090A0D"/>
+    </linearGradient>
+
+    <!-- Specular cold-white glass bevel border -->
+    <linearGradient id="badgeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBF4FF" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#87D9F5" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#D4A6F5" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F0CB8B" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Optical prism ambient bloom inside badge -->
+    <radialGradient id="innerGlow" cx="56%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#7CC8F5" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#C99CF2" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Faceted obsidian prism planes -->
+    <linearGradient id="prismLeft" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#2A2F3D"/>
+      <stop offset="55%" stop-color="#151821"/>
+      <stop offset="100%" stop-color="#0E1016"/>
+    </linearGradient>
+    <linearGradient id="prismRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#384052" stop-opacity="0.92"/>
+      <stop offset="42%" stop-color="#1B1E28" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#101218" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="prismEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4F7FC" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#8CD9F7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EBF2FF" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <!-- Dispersed optical spectral fan -->
+    <linearGradient id="beamCyan" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#76E0F5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#53D2E8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamCobalt" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#6AA8FA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4E8AF5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamOrchid" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#D6A4F7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C894EB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamAmber" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#F2CA85" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E8B870" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="incidentBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4F7FC" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F4F7FC" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="24" y="24" width="208" height="208" rx="48"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Rounded Obsidian Badge (~10% transparent margin) -->
+  <rect x="24" y="24" width="208" height="208" rx="48" fill="url(#badgeBg)"/>
+  <g clip-path="url(#squircleClip)">
+    <rect x="24" y="24" width="208" height="208" fill="url(#innerGlow)"/>
+
+    <!-- Incident pure white light ray -->
+    <polygon points="24,132 104,116 105,121 24,140" fill="url(#incidentBeam)"/>
+
+    <!-- Refracted 4-band prism dispersion fan -->
+    <polygon points="154,118 236,92 236,104 156,123" fill="url(#beamCyan)"/>
+    <polygon points="156,123 236,108 236,122 158,129" fill="url(#beamCobalt)"/>
+    <polygon points="158,129 236,126 236,142 160,135" fill="url(#beamOrchid)"/>
+    <polygon points="160,135 236,146 236,162 161,141" fill="url(#beamAmber)"/>
+
+    <!-- Faceted Obsidian Prism Crystal -->
+    <polygon points="128,62 74,174 128,162" fill="url(#prismLeft)"/>
+    <polygon points="128,62 182,174 128,162" fill="url(#prismRight)"/>
+    <!-- Bottom glass reflection bevel -->
+    <polygon points="74,174 128,162 182,174 128,184" fill="#1C202B" fill-opacity="0.85"/>
+    <!-- Internal optical refraction line -->
+    <line x1="103" y1="119" x2="156" y2="128" stroke="#EBF4FF" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+    <!-- Crisp prism ridge & outer glass wireframe -->
+    <line x1="128" y1="62" x2="128" y2="162" stroke="#EBF4FF" stroke-opacity="0.42" stroke-width="1.5"/>
+    <polygon points="128,62 182,174 74,174" fill="none" stroke="url(#prismEdge)" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Crisp Specular Glass Border -->
+  <rect x="24" y="24" width="208" height="208" rx="48" fill="none" stroke="url(#badgeRim)" stroke-width="2.2"/>
+</svg>

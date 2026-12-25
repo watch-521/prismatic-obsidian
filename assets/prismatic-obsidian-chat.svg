@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .chat-arc, .chat-left, .chat-right, .chat-rim {
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes chatArcBreathe {
+        0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.68; }
+        50% { transform: translate3d(0px, 5px, 0); opacity: 0.88; }
+      }
+      @keyframes chatFlankLeft {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.62; }
+        50% { transform: translate3d(14px, -18px, 0) scale(1.05); opacity: 0.84; }
+      }
+      @keyframes chatFlankRight {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.58; }
+        50% { transform: translate3d(-14px, 16px, 0) scale(1.05); opacity: 0.80; }
+      }
+      @keyframes chatRimGlide {
+        0%, 100% { opacity: 0.24; }
+        50% { opacity: 0.42; }
+      }
+
+      .chat-arc { animation: chatArcBreathe 30s ease-in-out infinite; }
+      .chat-left { transform-origin: 70px 420px; animation: chatFlankLeft 36s ease-in-out -8s infinite; }
+      .chat-right { transform-origin: 1530px 460px; animation: chatFlankRight 40s ease-in-out -19s infinite; }
+      .chat-rim { animation: chatRimGlide 22s ease-in-out infinite; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <defs>
+    <filter id="chatBlurHeavy" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="68"/>
+    </filter>
+    <filter id="chatBlurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+
+    <!-- Top-edge whisper spectrum -->
+    <linearGradient id="chatTopSpectrum" x1="8%" y1="0%" x2="92%" y2="0%">
+      <stop offset="0%" stop-color="#52D2E8" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#52D2E8" stop-opacity="0.22"/>
+      <stop offset="44%" stop-color="#4D8AF5" stop-opacity="0.18"/>
+      <stop offset="64%" stop-color="#C99CF2" stop-opacity="0.15"/>
+      <stop offset="82%" stop-color="#ECC27E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ECC27E" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="chatGlassRim" x1="12%" y1="0%" x2="88%" y2="0%">
+      <stop offset="0%" stop-color="#8DE0F5" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#8DE0F5" stop-opacity="0.40"/>
+      <stop offset="50%" stop-color="#EBF3FF" stop-opacity="0.46"/>
+      <stop offset="72%" stop-color="#D7B2F6" stop-opacity="0.34"/>
+      <stop offset="88%" stop-color="#F0CB8E" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#F0CB8E" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Peripheral outer-edge dispersion blooms -->
+    <radialGradient id="chatLeftCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#56D4E8" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#4C8CF5" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chatLeftCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#528BF4" stop-opacity="0.20"/>
+      <stop offset="50%" stop-color="#9A8CEB" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chatRightOrchid" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D49AE9" stop-opacity="0.21"/>
+      <stop offset="50%" stop-color="#7EA0F4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chatRightAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EEC47D" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#D496BA" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Strict central reading-corridor shield: keeps prose and code 100% spotless #0B0C0F -->
+    <linearGradient id="readingCorridorShield" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0C0F" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#0B0C0F" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#0B0C0F" stop-opacity="1"/>
+      <stop offset="85%" stop-color="#0B0C0F" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0B0C0F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure Obsidian Base -->
+  <rect width="1600" height="900" fill="#0B0C0F"/>
+
+  <!-- Ultra-quiet Top Arc Glow -->
+  <g class="chat-arc">
+    <path d="M -60 72 Q 800 -32 1660 72 L 1660 -50 L -60 -50 Z" fill="url(#chatTopSpectrum)" filter="url(#chatBlurHeavy)"/>
+  </g>
+
+  <!-- Strictly Peripheral Outer Flank Blooms -->
+  <g filter="url(#chatBlurHeavy)">
+    <g class="chat-left">
+      <ellipse cx="48" cy="240" rx="190" ry="210" fill="url(#chatLeftCyan)"/>
+      <ellipse cx="38" cy="640" rx="185" ry="225" fill="url(#chatLeftCobalt)"/>
+    </g>
+    <g class="chat-right">
+      <ellipse cx="1552" cy="260" rx="195" ry="210" fill="url(#chatRightOrchid)"/>
+      <ellipse cx="1558" cy="660" rx="185" ry="220" fill="url(#chatRightAmber)"/>
+    </g>
+  </g>
+
+  <!-- Spotless Central Reading & Code Corridor Shield -->
+  <rect x="0" y="96" width="1600" height="804" fill="url(#readingCorridorShield)"/>
+
+  <!-- Whisper-thin Top Glass Refraction Hairline -->
+  <g class="chat-rim">
+    <path d="M 160 62 Q 800 -8 1440 62" fill="none" stroke="url(#chatGlassRim)" stroke-width="1" stroke-linecap="round"/>
+    <path d="M 220 64 Q 800 -4 1380 64" fill="none" stroke="url(#chatGlassRim)" stroke-width="6" stroke-linecap="round" filter="url(#chatBlurSoft)" opacity="0.35"/>
+  </g>
+</svg>
